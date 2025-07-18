@@ -1,0 +1,13 @@
+package com.nav.FreshRoots;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class FreshRootsApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
