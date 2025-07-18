@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import './ViewPromoCodes.css';
+import '../styles/ViewPromoCodes.css';
 import PromoCodeForm from './PromoCodeForm';
 
 const ViewPromoCodes = () => {

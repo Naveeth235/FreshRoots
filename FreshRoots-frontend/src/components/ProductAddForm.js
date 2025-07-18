@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import './ProductAddForm.css'; // Import the CSS
+import '../styles/ProductAddForm.css';
 
 function ProductAddForm({ onClose, onAdd }) {
     const [product, setProduct] = useState({

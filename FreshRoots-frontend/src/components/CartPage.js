@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getOrCreateCartId } from "../utils/CartUtils.js";
 import { Link, useNavigate } from "react-router-dom";
-import "./CartPage.css";
+import "../styles/CartPage.css";
 
 function CartPage() {
   const [cart, setCart] = useState(null);

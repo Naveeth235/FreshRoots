@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "./UserProfile.css";
+import "../styles/UserProfile.css";
 
 const UserProfile = () => {
   const [user, setUser] = useState({

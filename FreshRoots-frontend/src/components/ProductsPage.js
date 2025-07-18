@@ -1,4 +1,4 @@
-import "./ProductsPage.css"
+import "../styles/ProductsPage.css"
 import { useEffect, useState } from "react"
 import Navbar from "./Navbar"
 import ProductCard from "./ProductCard"

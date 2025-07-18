@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import './PromoCodeForm.css';
+import '../styles/PromoCodeForm.css';
 
 const PromoCodeForm = ({ promoCode, onClose, onSubmit }) => {
     const [formData, setFormData] = useState({

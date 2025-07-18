@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import "./ProductUpdateForm.css"
+import "../styles/ProductUpdateForm.css"
 
 function ProductUpdateForm({ productId, onClose, onUpdate }) {
   const [product, setProduct] = useState(null)

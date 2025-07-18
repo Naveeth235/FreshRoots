@@ -1,5 +1,5 @@
 import React from 'react';
-import './AdminDashboard.css';
+import '../styles/AdminDashboard.css';
 
 const AdminDashboard = () => {
   return (

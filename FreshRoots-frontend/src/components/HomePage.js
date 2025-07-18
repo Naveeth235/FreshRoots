@@ -1,4 +1,4 @@
-import "./HomePage.css"
+import "../styles/HomePage.css"
 import Navbar from "./Navbar.js"
 import {useEffect, useState} from "react";
 import {addToCart} from "../utils/CartUtils.js";

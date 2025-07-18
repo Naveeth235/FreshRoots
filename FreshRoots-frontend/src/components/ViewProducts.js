@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import './ViewProducts.css';
+import '../styles/ViewProducts.css';
 import ProductUpdateForm from "./ProductUpdateForm";
 import ProductAddForm from "./ProductAddForm";
 

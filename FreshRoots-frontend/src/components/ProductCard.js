@@ -1,4 +1,4 @@
-import "./ProductCard.css"
+import "../styles/ProductCard.css"
 import {useEffect, useState} from "react"
 import {addToCart} from "../utils/CartUtils"
 import {loadCategories} from "../utils/categoryUtils";
