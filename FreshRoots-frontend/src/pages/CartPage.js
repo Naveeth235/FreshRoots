@@ -16,6 +16,8 @@ function CartPage() {
       if (!response.ok) throw new Error("Failed to fetch cart")
       const data = await response.json()
       setCart(data)
+      console.log("Cart fetched:", data);
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -100,7 +102,6 @@ function CartPage() {
     <div className="cart-page">
       <h2>Your Cart</h2>
       
-      {/* Green Back Button */}
       <Link to="/ProductPage">
         <button className="back-button">Back to Products</button>
       </Link>

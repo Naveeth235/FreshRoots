@@ -1,20 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import RegistrationPage from './components/RegistrationPage.js';
-import AdminDashboard from './components/AdminDashboard.js';
-import HomePage from './components/HomePage.js';
-import ViewProducts from './components/ViewProducts.js';
-import ProductsPage from './components/ProductsPage.js';
-import UserProfile from './components/UserProfile.js';
-import CartPage from './components/CartPage.js';
-import Login from "./components/Login";
-import CheckoutPage from './components/CheckoutPage.js';
-import OrderConfirmationPage from './components/OrderConfirmationPage.js';
-import AdminOrders from './components/AdminOrders.js';
-import PromotionsPage from './components/PromotionsPage.js';
-import ViewPromoCodes from './components/ViewPromoCodes.js';
-import PromoCodeForm from './components/PromoCodeForm.js';
-import AdminRegistration from './components/AdminRegistration.js';
+import RegistrationPage from './pages/RegistrationPage.js';
+import AdminDashboard from './pages/AdminDashboard.js';
+import HomePage from './pages/HomePage.js';
+import ViewProducts from './pages/ViewProducts.js';
+import ProductsPage from './pages/ProductsPage.js';
+import UserProfile from './pages/UserProfile.js';
+import CartPage from './pages/CartPage.js';
+import Login from "./pages/Login";
+import CheckoutPage from './pages/CheckoutPage.js';
+import OrderConfirmationPage from './pages/OrderConfirmationPage.js';
+import AdminOrders from './pages/AdminOrders.js';
+import PromotionsPage from './pages/PromotionsPage.js';
+import ViewPromoCodes from './pages/ViewPromoCodes.js';
+import PromoCodeForm from './pages/PromoCodeForm.js';
+import AdminRegistration from './pages/AdminRegistration.js';
 
 const App = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('userRole'));

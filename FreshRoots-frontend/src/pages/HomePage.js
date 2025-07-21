@@ -1,5 +1,5 @@
 import "../styles/HomePage.css"
-import Navbar from "./Navbar.js"
+import Navbar from "../components/Navbar.js"
 import {useEffect, useState} from "react";
 import {addToCart} from "../utils/CartUtils.js";
 import {loadCategories} from "../utils/categoryUtils";

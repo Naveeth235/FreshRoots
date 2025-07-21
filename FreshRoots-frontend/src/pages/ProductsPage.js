@@ -1,7 +1,7 @@
 import "../styles/ProductsPage.css"
 import { useEffect, useState } from "react"
-import Navbar from "./Navbar"
-import ProductCard from "./ProductCard"
+import Navbar from "../components/Navbar"
+import ProductCard from "../components/ProductCard"
 import {loadCategories} from "../utils/categoryUtils";
 
 function ProductsPage() {
