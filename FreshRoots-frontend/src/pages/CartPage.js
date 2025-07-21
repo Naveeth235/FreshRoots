@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { getOrCreateCartId } from "../utils/CartUtils.js";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/CartPage.css";
+import Navbar from "../components/Navbar.js";
 
 function CartPage() {
   const [cart, setCart] = useState(null);
@@ -100,6 +101,7 @@ function CartPage() {
 
   return (
     <div className="cart-page">
+      <Navbar />
       <h2>Your Cart</h2>
       
       <Link to="/ProductPage">

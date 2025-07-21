@@ -1,5 +1,5 @@
 .cart-page {
-    max-width: 900px;
+    max-width: 1200px;
     margin: 2rem auto;
     padding: 1rem;
     background: #fff;
@@ -70,7 +70,7 @@
   }
   
   .back-button {
-    background-color: #34d359; 
+    background-color: #2ecc71; 
     padding: 10px 20px;
     border: none;
     border-radius: 5px;
