@@ -6,7 +6,6 @@ function Navbar() {
   const [cartCount, setCartCount] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Function to update the cart count from localStorage
   const updateCartCountFromStorage = () => {
     const stored = localStorage.getItem("cartCount");
     const count = stored ? parseInt(stored, 10) : 0;
@@ -24,7 +23,6 @@ function Navbar() {
     };
   }, []);
 
-  // Toggle mobile menu visibility
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
@@ -33,25 +31,20 @@ function Navbar() {
       <header className="navbar">
         <div className="container">
           <div className="navbar-content">
-            {/* Logo */}
             <a href="/home" className="logo">
-              <span className="logo-fli">FLI</span>
-              <span className="logo-super">SUPER</span>
+              <img src="/FreshRoots-logo.jpg" alt="Logo" className="logo-image" />
+              <span className="logo-fli">FRESH</span>
+              <span className="logo-super">ROOTS</span>
             </a>
 
-            {/* Desktop Navigation */}
-            <nav className="nav-desktop">
-              <ul className="nav-links">
-                <li><Link to="/home" className="nav-link">Home</Link></li>
-                <li><Link to="/ProductPage" className="nav-link">Products</Link></li>
-                <li><Link to="/ProductPage" className="nav-link">Categories</Link></li>
-                <li><Link to="/promotions" className="nav-link">Special Offers</Link></li>
-              </ul>
-            </nav>
+            <ul className="nav-links">
+              <li><Link to="/home" className="nav-link">Home</Link></li>
+              <li><Link to="/ProductPage" className="nav-link">Products</Link></li>
+              <li><Link to="/ProductPage" className="nav-link">Categories</Link></li>
+              <li><Link to="/promotions" className="nav-link">Special Offers</Link></li>
+            </ul>
 
-            {/* Search, Cart & Profile */}
             <div className="nav-actions">
-              {/* Cart Button */}
               <Link to="/cart" className="cart-button">
                 <div className="cart-icon-container">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
@@ -66,7 +59,6 @@ function Navbar() {
                 </div>
               </Link>
 
-              {/* Profile Button */}
               <Link to="/profile" className="profile-button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
                      fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -77,7 +69,6 @@ function Navbar() {
               </Link>
             </div>
 
-            {/* Mobile menu button */}
             <button className="menu-toggle" onClick={toggleMenu}>
               {isMenuOpen ? (
                   <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -96,7 +87,6 @@ function Navbar() {
             </button>
           </div>
 
-          {/* Mobile Navigation */}
           {isMenuOpen && (
               <div className="nav-mobile">
                 <ul className="mobile-links">
