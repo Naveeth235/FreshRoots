@@ -1,8 +1,7 @@
-/* Hero Section */
 .hero-section {
-    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    background: linear-gradient(135deg, #23ec45, #3db36e);
     color: white;
-    padding: 60px 0;
+    padding: 10px 0;
   }
   
   .hero-content {
@@ -45,9 +44,9 @@
   margin-bottom: 15px;
 }
   .category-icon img {
-    width: 100%; /* Ensures image fills the box */
-    height: 100px; /* Fixed height for uniform size */
-    object-fit: cover; /* Crops and fits the image inside */
+    width: 100%; 
+    height: 100px; 
+    object-fit: cover; 
     border-radius: 50%;
     display: block;
   }
@@ -71,13 +70,13 @@
   }
 
   .hero-text h1 {
-    font-size: 2.5rem;
+    font-size: 3.0rem;
     line-height: 1.2;
     margin-bottom: 20px;
   }
 
   .hero-text p {
-    font-size: 1.1rem;
+    font-size: 1.5rem;
     margin-bottom: 30px;
     opacity: 0.9;
   }
@@ -89,31 +88,27 @@
     justify-content: center;
   }
 
-  .hero-image {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-  }
-
-  .hero-image img {
+.homepage-banner {
   width: 100%;
-  max-width: none; /* Allow it to scale beyond container limits */
-  height: auto;
-  border-radius: 0; /* Remove rounded corners */
-  box-shadow: none; /* Remove shadow */
-  display: block;
+  overflow: hidden;
 }
 
+.banner-image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
 
-  /* Buttons */
-  .btn {
-    display: inline-block;
-    padding: 12px 24px;
-    border-radius: 30px;
-    font-weight: 600;
-    text-align: center;
-    transition: all 0.3s ease;
-  }
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 30px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
 
   .btn-primary {
     background-color: white;
@@ -183,7 +178,7 @@
 
   /* Categories Section */
   .categories-section {
-    background-color: #f9f9f9;
+    background-color: white;
   }
 
   .categories-grid {
@@ -229,6 +224,10 @@
   }
   
   /* Products Section */
+
+  .products-section {
+    background: white
+  }
   .products-grid {
     display: grid;
     grid-template-columns: repeat(1, 1fr);
