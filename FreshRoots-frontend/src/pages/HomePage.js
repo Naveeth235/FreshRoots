@@ -166,6 +166,17 @@ function HomePage() {
           </div>
         </section>
 
+        <section className="become-seller">
+          {/* <div className="become-a-seller-banner">
+            <img src="./become-a-seller.jpg" alt="Become a seller Banner" className="banner-image" />
+          </div> */}
+          <div className="become-seller-content">
+            <h2>Become a seller on freshRoots</h2>
+            <p>Join hundreds of small businesses and start selling your organic, homemade, or fresh products online.</p>
+            <a href="/apply-seller" className="apply-btn">Apply to Become a Seller</a>
+          </div>
+        </section>
+
         {/* Newsletter */}
         <section className="newsletter-section">
           <div className="container">
