@@ -29,7 +29,9 @@ public class User implements UserDetails {
     private String address;
     private String phoneNumber;
 
-    private Role role; // enum, stored as string by default
+    private Role role;
+
+    private boolean requestedSeller;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
