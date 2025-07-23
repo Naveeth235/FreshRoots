@@ -1,5 +1,7 @@
 package com.nav.FreshRoots.controller;
 
+import com.nav.FreshRoots.dto.SellerRequestDTO;
+import com.nav.FreshRoots.model.Role;
 import lombok.RequiredArgsConstructor;
 import com.nav.FreshRoots.dto.UserDTO;
 import com.nav.FreshRoots.dto.UserUpdateRequest;
@@ -26,7 +28,6 @@ public class UserController {
             throw new RuntimeException("User not authenticated");
         }
 
-        // Assuming JWT subject = email
         User user = userRepository.findByEmail(userDetails.getUsername())
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
@@ -83,5 +84,23 @@ public class UserController {
                 updatedUser.getAddress(),
                 updatedUser.getPhoneNumber()
         ));
+    }
+
+    @PostMapping("/apply-seller")
+    public ResponseEntity<String> applyForSeller(
+            @RequestBody SellerRequestDTO request) {
+
+        return userRepository.findByEmail(request.getEmail())
+                .map(user -> {
+                    if (user.getRole() == Role.SELLER) {
+                        return ResponseEntity.badRequest().body("Already a seller.");
+                    }
+
+                    user.setRequestedSeller(true);
+                    userRepository.save(user);
+
+                    return ResponseEntity.ok("Seller request submitted for review.");
+                })
+                .orElse(ResponseEntity.notFound().build());
     }
 }
