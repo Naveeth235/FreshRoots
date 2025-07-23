@@ -27,12 +27,12 @@ const Footer = () => {
           <h4>Contact</h4>
           <p>📍 123 New Kandy Rd, Malabe</p>
           <p>📞 081 234 5432</p>
-          <p>📧 flisuper@gmail.com</p>
+          <p>📧 freshroots@gmail.com</p>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} FLI SUPER</p>
+        <p>&copy; {new Date().getFullYear()} FreshRoots</p>
       </div>
     </footer>
   );

@@ -15,6 +15,9 @@ import PromotionsPage from './pages/PromotionsPage.js';
 import ViewPromoCodes from './pages/ViewPromoCodes.js';
 import PromoCodeForm from './pages/PromoCodeForm.js';
 import AdminRegistration from './pages/AdminRegistration.js';
+import SellerRequests from './pages/SellerRequests';
+import ApplySeller from './pages/ApplySeller';
+import AdminProfile from './pages/AdminProfile.js';
 
 const App = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('userRole'));
@@ -40,7 +43,6 @@ const App = () => {
               element={userRole === 'ADMIN' ? <AdminDashboard /> : <Navigate to="/login" />}
           /> */}
 
-          {/* Open access routes */}
           <Route path="/" element={<Login />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<RegistrationPage />} />
@@ -57,8 +59,11 @@ const App = () => {
           <Route path="/promotions" element={<PromotionsPage />} />
           <Route path="/viewpromocodes" element={<ViewPromoCodes />} />
           <Route path="/promocodeform" element={<PromoCodeForm />} />
-          {/* Redirect to login if no match */}
-
+          <Route path="/seller-requests" element={<SellerRequests />} />
+          <Route path="/apply-seller" element={<ApplySeller />} />
+          <Route path="/adminprofile" element={<AdminProfile />} />
+          
+          {/* Redirects */}
         </Routes>
       </Router>
   );

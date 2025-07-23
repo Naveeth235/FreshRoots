@@ -297,6 +297,19 @@
     text-align: center;
     margin-top: 40px;
   }
+
+  .view-all .btn-primary {
+    padding: 10px 20px;
+    background-color: #2ecc71;
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .view-all .btn-primary:hover {
+    background-color: #27ae60;
+  }
   
   /* Offers Section */
   .offers-grid {
@@ -379,85 +392,39 @@
     object-fit: cover;
   }
   
-  /* Newsletter Section */
-  .newsletter-section {
+  /* Become-seller Section */
+  .become-seller {
     background-color: #2ecc71;
     color: white;
     text-align: center;
   }
   
-  .newsletter-content {
-    max-width: 600px;
+  .become-seller-content {
+    max-width: 800px;
     margin: 0 auto;
   }
   
-  .newsletter-content h2 {
-    font-size: 2rem;
+  .become-seller-content h2 {
+    color: #444;
+    font-size: 3rem;
     margin-bottom: 15px;
   }
   
-  .newsletter-content p {
-    margin-bottom: 30px;
+  .become-seller-content p {
+    margin-bottom: 50px;
+    font-size: 1.5rem;
     opacity: 0.9;
   }
   
-  .newsletter-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-  }
-  
-  @media (min-width: 576px) {
-    .newsletter-form {
-      flex-direction: row;
-    }
-  }
-  
-  .newsletter-form input {
-    flex: 1;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 30px;
-    font-size: 1rem;
-  }
-  
-  .newsletter-form input:focus {
-    outline: none;
-  }
-  
-  .newsletter-form button {
+  .apply-btn {
+    padding: 10px 20px;
     background-color: #333;
     color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: bold;
   }
-  
-  .newsletter-form button:hover {
+  .apply-btn:hover {
     background-color: #444;
   }
-  
-.become-seller {
-  background-color: #f8fff4;
-  padding: 2rem;
-  text-align: center;
-  border-top: 1px solid #e1e1e1;
-}
-
-.become-seller-content h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.75rem;
-}
-
-.become-seller-content p {
-  margin-bottom: 2.5rem;
-}
-
-.apply-btn {
-  padding: 10px 20px;
-  background-color: #28a745;
-  color: white;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
-}
-.apply-btn:hover {
-  background-color: #218838;
-}
