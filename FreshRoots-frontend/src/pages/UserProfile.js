@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/UserProfile.css";
+import Navbar from "../components/Navbar";
 
 const UserProfile = () => {
   const [user, setUser] = useState({
@@ -23,8 +24,8 @@ const UserProfile = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
-    localStorage.removeItem("jwtToken"); // Clear your auth token
-    navigate("/login"); // Redirect to login page
+    localStorage.removeItem("jwtToken");
+    navigate("/login"); 
   };
 
   const fetchUserProfile = async () => {
@@ -93,7 +94,6 @@ const UserProfile = () => {
       setUser(updatedData);
       setIsEditing(false);
       
-      // Show success notification
       alert("Profile updated successfully!");
     } catch (err) {
       console.error(err);
@@ -107,6 +107,8 @@ const UserProfile = () => {
   if (error) return <div className="error-message">{error}</div>;
 
   return (
+    <div className="user-profile">
+      <Navbar />
     <div className="profile-container">
       <div className="profile-header">
         <h1>User Profile</h1>
@@ -228,6 +230,7 @@ const UserProfile = () => {
           Log Out
         </button>
       </div>
+    </div>
     </div>
   );
 };
