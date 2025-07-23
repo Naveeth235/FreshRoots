@@ -40,6 +40,12 @@ public class AdminController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/approved-sellers")
+    public ResponseEntity<List<User>> getApprovedSellers() {
+        List<User> sellers = userRepository.findByRole(Role.SELLER);
+        return ResponseEntity.ok(sellers);
+    }
+
     @PostMapping("/emails")
     public ResponseEntity<?> addAdminEmail(@RequestBody String email) {
         AdminEmail adminEmail = new AdminEmail(email);
