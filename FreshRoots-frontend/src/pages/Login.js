@@ -38,26 +38,43 @@ const Login = () => {
       }
 
       const data = await response.json();
-      console.log("Backend Response:", data);
 
-      if (data.role) {
-        console.log(`Login Success! Redirecting to ${data.role} dashboard...`);
-        localStorage.setItem('jwtToken', data.token);
-        localStorage.setItem('userRole', data.role);
-        localStorage.setItem('userEmail', email);
-        setSuccess(true);
-        setError('');
+if (data.role) {
+  localStorage.setItem('jwtToken', data.token);
+  localStorage.setItem('userRole', data.role);
+  localStorage.setItem('userEmail', email);
 
-        setTimeout(() => {
-          if (data.role === 'ADMIN') {
-            navigate('/admin/Dashboard');
-          } else if (data.role === 'USER') {
-            navigate('/home');
-          } else {
-            navigate('/login');
-          }
-        }, 1500);
+  const profileRes = await fetch('http://localhost:8080/user/profile', {
+    headers: {
+      'Authorization': `Bearer ${data.token}`
+    }
+  });
+
+  if (profileRes.ok) {
+    const profile = await profileRes.json();
+    const fullUser = {
+      fullName: `${profile.firstName} ${profile.lastName}`,
+      email: profile.email,
+      phone: profile.phoneNumber
+    };
+    localStorage.setItem('user', JSON.stringify(fullUser));
+  } else {
+    console.warn("Profile fetch failed");
+  }
+
+    setSuccess(true);
+    setError('');
+
+    setTimeout(() => {
+      if (data.role === 'ADMIN') {
+        navigate('/admin/Dashboard');
+      } else if (data.role === 'USER') {
+        navigate('/home');
       } else {
+        navigate('/login');
+      }
+    }, 1500);
+    } else {
         setError('Role is missing from response');
       }
     } catch (e) {
