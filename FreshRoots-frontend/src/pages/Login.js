@@ -70,6 +70,8 @@ if (data.role) {
         navigate('/admin/Dashboard');
       } else if (data.role === 'USER') {
         navigate('/home');
+      } else if (data.role === 'SELLER') {
+        navigate('/sellerdashboard');
       } else {
         navigate('/login');
       }

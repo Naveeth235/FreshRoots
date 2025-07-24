@@ -18,6 +18,7 @@ import AdminRegistration from './pages/AdminRegistration.js';
 import SellerRequests from './pages/SellerRequests';
 import ApplySeller from './pages/ApplySeller';
 import AdminProfile from './pages/AdminProfile.js';
+import SellerDashboard from './pages/SellerDashboard.js';
 
 const App = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('userRole'));
@@ -62,6 +63,7 @@ const App = () => {
           <Route path="/seller-requests" element={<SellerRequests />} />
           <Route path="/apply-seller" element={<ApplySeller />} />
           <Route path="/adminprofile" element={<AdminProfile />} />
+          <Route path="/sellerdashboard" element={<SellerDashboard />} />
           
           {/* Redirects */}
         </Routes>
