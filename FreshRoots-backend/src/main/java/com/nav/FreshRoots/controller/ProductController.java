@@ -26,17 +26,19 @@ public class ProductController {
 
     @PostMapping(value = "products/add", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Product> addProduct(
-            @Valid @RequestParam(value = "name") String name,
-            @RequestParam(value = "description") String description,
-            @Valid @RequestParam(value = "price") double price,
-            @Valid @RequestParam(value = "category") String category,
-            @Valid @RequestParam(value = "stock_quantity") int stock_quantity,
-            @RequestParam(value = "image", required = false) MultipartFile image
+            @Valid @RequestParam("name") String name,
+            @RequestParam("description") String description,
+            @Valid @RequestParam("price") double price,
+            @Valid @RequestParam("category") String category,
+            @Valid @RequestParam("stock_quantity") int stock_quantity,
+            @RequestParam(value = "image", required = false) MultipartFile image,
+            @RequestParam("email") String email
     ) {
         ProductDTO newProduct = new ProductDTO(name, description, price, category, stock_quantity);
-        Product savedProduct = productService.createProduct(newProduct, image);
+        Product savedProduct = productService.createProduct(newProduct, image, email);
         return ResponseEntity.ok(savedProduct);
     }
+
 
 
 //    @PostMapping("/admin/products/add")

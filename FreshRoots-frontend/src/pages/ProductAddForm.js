@@ -47,6 +47,11 @@ const handleSubmit = async (e) => {
     formData.append("image", imageFile);
   }
 
+  const userEmail = localStorage.getItem("userEmail");
+  if (userEmail) {
+    formData.append("email", userEmail);
+  }
+
   try {
     const response = await fetch('http://localhost:8080/products/add', {
       method: 'POST',
@@ -54,12 +59,12 @@ const handleSubmit = async (e) => {
     });
 
     if (response.ok) {
-        const savedProduct = await response.json();
-        console.log('Product added successfully!');
-        setProduct({ name: '', description: '', price: '', category: '', stock_quantity: '' });
-        setImageFile(null);
-        if (onClose) onClose();
-        if (onAdd) onAdd(savedProduct);
+      const savedProduct = await response.json();
+      console.log('Product added successfully!');
+      setProduct({ name: '', description: '', price: '', category: '', stock_quantity: '' });
+      setImageFile(null);
+      if (onClose) onClose();
+      if (onAdd) onAdd(savedProduct);
     } else {
       console.error('Failed to add product');
     }
@@ -67,6 +72,7 @@ const handleSubmit = async (e) => {
     console.error('Error:', error);
   }
 };
+
 
     return (
         <div className={"product-form"}>

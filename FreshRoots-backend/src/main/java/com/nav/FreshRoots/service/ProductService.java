@@ -32,10 +32,12 @@ public class ProductService {
         }
     }
 
-    public Product createProduct(ProductDTO productDTO, MultipartFile imageFile) {
+    public Product createProduct(ProductDTO productDTO, MultipartFile imageFile, String sellerEmail) {
 
         Product product = new Product();
         updateProductFromDTO(product, productDTO);
+
+        product.setSellerEmail(sellerEmail);
 
         handleImageUpdate(product, imageFile);
 

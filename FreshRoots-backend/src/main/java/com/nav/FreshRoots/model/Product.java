@@ -24,6 +24,8 @@ public class Product {
 
     private ProductStatus status = ProductStatus.AVAILABLE;
 
+    private String sellerEmail;
+
     public Product(String name, String description, double price, String category, int stockQuantity) {
         this.name = name;
         this.description = description;

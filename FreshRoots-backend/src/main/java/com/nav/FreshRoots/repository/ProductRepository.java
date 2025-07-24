@@ -17,4 +17,5 @@ public interface ProductRepository extends MongoRepository<Product, String> {
             "{ 'category': { $regex: ?0, $options: 'i' } } " +
             "] }")
     List<Product> searchProducts(String searchTerm);
+    List<Product> findBySellerEmail(String sellerEmail);
 }
