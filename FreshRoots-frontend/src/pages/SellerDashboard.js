@@ -1,0 +1,38 @@
+import React from 'react';
+import '../styles/AdminDashboard.css';
+import Navbar from '../components/AdminNavbar';
+
+const AdminDashboard = () => {
+  return (
+    <div>
+      <Navbar />
+      <nav>
+        <ul>
+          <li><a href="/products">Manage Products</a></li>
+          <li><a href="/orders">Manage Orders</a></li>
+          <li><a href="/viewpromocodes">Manage Discounts</a></li>
+          <li><a href="/seller-requests">Seller Requests</a></li>
+        </ul>
+      </nav>
+
+      <div className="container">
+        <h1>Seller Dashboard</h1>
+        <div className="admin-actions">
+          <ActionCard title="Manage Products" link="/products" />
+          <ActionCard title="Manage Orders" link="/orders" />
+          <ActionCard title="Manage Discounts" link="/viewpromocodes" />
+          <ActionCard title="Seller Requests" link="/seller-requests" />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ActionCard = ({ title, link }) => (
+  <div className="action-card">
+    <h2>{title}</h2>
+    <a href={link}>Go</a>
+  </div>
+);
+
+export default AdminDashboard;
