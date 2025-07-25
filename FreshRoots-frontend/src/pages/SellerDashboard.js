@@ -1,6 +1,6 @@
 import React from 'react';
 import '../styles/AdminDashboard.css';
-import Navbar from '../components/AdminNavbar';
+import Navbar from '../components/SellerNavbar';
 
 const AdminDashboard = () => {
   return (
@@ -11,7 +11,6 @@ const AdminDashboard = () => {
           <li><a href="/products">Manage Products</a></li>
           <li><a href="/orders">Manage Orders</a></li>
           <li><a href="/viewpromocodes">Manage Discounts</a></li>
-          <li><a href="/seller-requests">Seller Requests</a></li>
         </ul>
       </nav>
 
@@ -21,7 +20,6 @@ const AdminDashboard = () => {
           <ActionCard title="Manage Products" link="/products" />
           <ActionCard title="Manage Orders" link="/orders" />
           <ActionCard title="Manage Discounts" link="/viewpromocodes" />
-          <ActionCard title="Seller Requests" link="/seller-requests" />
         </div>
       </div>
     </div>
