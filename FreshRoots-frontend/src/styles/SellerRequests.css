@@ -60,7 +60,7 @@ button:hover {
   transform: scale(1.03);
 }
 
-p {
+.no-requests-text {
   text-align: center;
   color: #777;
   font-style: italic;

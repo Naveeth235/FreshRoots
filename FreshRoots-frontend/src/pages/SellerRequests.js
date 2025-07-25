@@ -53,7 +53,9 @@ const SellerRequests = () => {
       {loading ? (
         <p>Loading...</p>
       ) : pendingRequests.length === 0 ? (
-        <p>No pending seller requests.</p>
+        <div className="no-requests-text">
+          No pending seller requests.
+        </div>
       ) : (
         <table className="requests-table">
           <thead>
