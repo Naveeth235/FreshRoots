@@ -32,6 +32,7 @@ public class User implements UserDetails {
     private Role role;
 
     private boolean requestedSeller;
+    private String storeName;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

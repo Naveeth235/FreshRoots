@@ -23,12 +23,13 @@ const ApplySeller = () => {
 
   const handleSubmit = async (e) => {
   e.preventDefault();
+
   if (!formData.agreeTerms) {
     alert("You must agree to the terms and conditions.");
     return;
   }
 
-  const token = localStorage.getItem("jwtToken"); 
+  const token = localStorage.getItem("jwtToken");
 
   if (!token) {
     alert("You must be logged in to apply as a seller.");
@@ -42,9 +43,7 @@ const ApplySeller = () => {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`,
       },
-      body: JSON.stringify({
-        email: formData.email
-      })
+      body: JSON.stringify(formData),
     });
 
     if (response.ok) {
@@ -58,6 +57,7 @@ const ApplySeller = () => {
     alert('Something went wrong. Please try again.');
   }
 };
+
 
 
   if (submitted) {

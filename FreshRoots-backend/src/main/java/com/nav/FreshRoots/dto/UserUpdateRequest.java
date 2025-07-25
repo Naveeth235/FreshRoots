@@ -27,4 +27,6 @@ public class UserUpdateRequest {
 
     @Size(max = 255, message = "Address cannot exceed 255 characters")
     private String address;
+
+    private String storeName;
 }

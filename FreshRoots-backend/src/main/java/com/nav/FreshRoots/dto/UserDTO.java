@@ -11,13 +11,14 @@ public class UserDTO {
     private String email;
     private String address;
     private String phoneNumber;
+    private String storeName;
 
-    public UserDTO(String firstname, String lastname, String email, String address, String phoneNumber) {
-        this.firstName = firstname;
-        this.lastName = lastname;
+    public UserDTO(String firstName, String lastName, String email, String address, String phoneNumber, String storeName) {
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.email = email;
         this.address = address;
         this.phoneNumber = phoneNumber;
+        this.storeName = storeName;
     }
-
 }

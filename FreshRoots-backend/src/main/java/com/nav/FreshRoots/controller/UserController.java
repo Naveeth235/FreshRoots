@@ -36,7 +36,8 @@ public class UserController {
                 user.getLastName(),
                 user.getEmail(),
                 user.getAddress(),
-                user.getPhoneNumber()
+                user.getPhoneNumber(),
+                user.getStoreName()
         );
     }
 
@@ -75,6 +76,10 @@ public class UserController {
             user.setAddress(updateRequest.getAddress());
         }
 
+        if (updateRequest.getStoreName() != null) {
+            user.setStoreName(updateRequest.getStoreName());
+        }
+
         User updatedUser = userRepository.save(user);
 
         return ResponseEntity.ok(new UserDTO(
@@ -82,13 +87,13 @@ public class UserController {
                 updatedUser.getLastName(),
                 updatedUser.getEmail(),
                 updatedUser.getAddress(),
-                updatedUser.getPhoneNumber()
+                updatedUser.getPhoneNumber(),
+                updatedUser.getStoreName()
         ));
     }
 
     @PostMapping("/apply-seller")
-    public ResponseEntity<String> applyForSeller(
-            @RequestBody SellerRequestDTO request) {
+    public ResponseEntity<String> applyForSeller(@RequestBody SellerRequestDTO request) {
 
         return userRepository.findByEmail(request.getEmail())
                 .map(user -> {
@@ -97,6 +102,9 @@ public class UserController {
                     }
 
                     user.setRequestedSeller(true);
+
+                    user.setStoreName(request.getStoreName());
+
                     userRepository.save(user);
 
                     return ResponseEntity.ok("Seller request submitted for review.");
