@@ -55,7 +55,8 @@ if (data.role) {
     const fullUser = {
       fullName: `${profile.firstName} ${profile.lastName}`,
       email: profile.email,
-      phone: profile.phoneNumber
+      phone: profile.phoneNumber,
+      storeName: profile.storeName
     };
     localStorage.setItem('user', JSON.stringify(fullUser));
   } else {
