@@ -19,6 +19,7 @@ public class ProductDTO {
     @NotBlank private String category;
     @Min(0) private double stock_quantity;
     private boolean inStock;
+    private String sellerEmail;
 
     public ProductDTO(Product product) {
         this.id = product.getId();
@@ -28,13 +29,15 @@ public class ProductDTO {
         this.category = product.getCategory();
         this.stock_quantity = product.getStock_quantity();
         this.inStock = product.getStock_quantity() > 0;
+        this.sellerEmail = product.getSellerEmail();
     }
 
-    public ProductDTO(String name, String description, double price, String category, int stock_quantity) {
+    public ProductDTO(String name, String description, double price, String category, int stock_quantity, String sellerEmail) {
         this.name = name;
         this.description = description;
         this.price = price;
         this.category = category;
         this.stock_quantity = stock_quantity;
+        this.sellerEmail = sellerEmail;
     }
 }

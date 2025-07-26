@@ -34,20 +34,10 @@ public class ProductController {
             @RequestParam(value = "image", required = false) MultipartFile image,
             @RequestParam("email") String email
     ) {
-        ProductDTO newProduct = new ProductDTO(name, description, price, category, stock_quantity);
+        ProductDTO newProduct = new ProductDTO(name, description, price, category, stock_quantity, email);
         Product savedProduct = productService.createProduct(newProduct, image, email);
         return ResponseEntity.ok(savedProduct);
     }
-
-
-
-//    @PostMapping("/admin/products/add")
-//    ResponseEntity<Product> addProduct(
-//            @RequestPart("product") ProductDTO productDTO,
-//            @RequestPart(value = "image", required = false) MultipartFile imageFile) {
-//        Product savedProduct = productService.createProduct(productDTO, imageFile);
-//        return ResponseEntity.ok(savedProduct);
-//    }
 
     @GetMapping({"/products", "/admin/products"})
     List<ProductDTO> getAllProducts() {
@@ -65,10 +55,11 @@ public class ProductController {
             @RequestParam("price") double price,
             @RequestParam("category") String category,
             @RequestParam("stock_quantity") int stock_quantity,
-            @RequestParam(value = "image", required = false) MultipartFile image
+            @RequestParam(value = "image", required = false) MultipartFile image,
+            @RequestParam("email") String sellerEmail
     ) {
-        ProductDTO updateDTO = new ProductDTO(name, description, price, category, stock_quantity);
-        Product updatedProduct = productService.updateProduct(id, updateDTO, image);
+        ProductDTO updateDTO = new ProductDTO(name, description, price, category, stock_quantity, sellerEmail);
+        Product updatedProduct = productService.updateProduct(id, updateDTO, image, sellerEmail);
         return ResponseEntity.ok(updatedProduct);
     }
 

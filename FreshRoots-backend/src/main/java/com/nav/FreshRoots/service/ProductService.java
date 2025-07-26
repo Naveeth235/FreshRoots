@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import com.nav.FreshRoots.dto.ProductDTO;
 import com.nav.FreshRoots.model.Product;
 import com.nav.FreshRoots.repository.ProductRepository;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -33,19 +34,42 @@ public class ProductService {
     }
 
     public Product createProduct(ProductDTO productDTO, MultipartFile imageFile, String sellerEmail) {
-
         Product product = new Product();
         updateProductFromDTO(product, productDTO);
-
         product.setSellerEmail(sellerEmail);
-
         handleImageUpdate(product, imageFile);
-
         return productRepository.save(product);
     }
 
     public List<Product> searchProducts(String query) {
         return productRepository.searchProducts(query);
+    }
+
+    public Product updateProduct(String id, ProductDTO updateDTO, MultipartFile image, String requestingEmail) {
+        Product existingProduct = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found with id " + id));
+
+        // Verify the requesting user owns the product
+        if (!existingProduct.getSellerEmail().equals(requestingEmail)) {
+            throw new AccessDeniedException("You are not authorized to update this product");
+        }
+
+        updateProductFromDTO(existingProduct, updateDTO);
+        handleImageUpdate(existingProduct, image);
+
+        return productRepository.save(existingProduct);
+    }
+
+    public void deleteProduct(String id, String requestingEmail) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Product not found"));
+
+        // Verify the requesting user owns the product
+        if (!product.getSellerEmail().equals(requestingEmail)) {
+            throw new AccessDeniedException("You are not authorized to delete this product");
+        }
+
+        productRepository.delete(product);
     }
 
     private void updateProductFromDTO(Product product, ProductDTO dto) {
@@ -54,11 +78,22 @@ public class ProductService {
         product.setPrice(dto.getPrice());
         product.setCategory(dto.getCategory());
         product.setStock_quantity(dto.getStock_quantity());
+
+        // Preserve seller email if it exists in DTO
+        if (dto.getSellerEmail() != null) {
+            product.setSellerEmail(dto.getSellerEmail());
+        }
     }
 
     private void handleImageUpdate(Product product, MultipartFile imageFile) {
         if (imageFile != null && !imageFile.isEmpty()) {
             String imagePath = storeImage(imageFile);
+
+            // Delete old image if exists
+            if (product.getImagePath() != null) {
+                deleteImage(product.getImagePath());
+            }
+
             product.setImagePath(imagePath);
         }
     }
@@ -72,21 +107,18 @@ public class ProductService {
             Path destination = this.rootLocation.resolve(filename);
             Files.copy(file.getInputStream(), destination, StandardCopyOption.REPLACE_EXISTING);
             return "/uploads/product-images/" + filename;
-
         } catch (IOException e) {
             throw new RuntimeException("Failed to store file", e);
         }
     }
 
-    public Product updateProduct(String id, ProductDTO updateDTO, MultipartFile image) {
-        Product existingProduct = productRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Product not found with id " + id));
-
-        updateProductFromDTO(existingProduct, updateDTO);
-
-        handleImageUpdate(existingProduct, image);
-
-        return productRepository.save(existingProduct);
+    private void deleteImage(String imagePath) {
+        try {
+            String filename = imagePath.replace("/uploads/product-images/", "");
+            Path filePath = this.rootLocation.resolve(filename);
+            Files.deleteIfExists(filePath);
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to delete image file", e);
+        }
     }
-
 }
