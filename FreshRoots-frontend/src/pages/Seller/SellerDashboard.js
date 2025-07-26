@@ -1,6 +1,6 @@
 import React from 'react';
-import '../styles/AdminDashboard.css';
-import Navbar from '../components/SellerNavbar';
+import '../../styles/AdminDashboard.css';
+import Navbar from '../../components/SellerNavbar';
 
 const AdminDashboard = () => {
   return (

@@ -1,26 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import RegistrationPage from './pages/RegistrationPage.js';
-import AdminDashboard from './pages/AdminDashboard.js';
+import AdminDashboard from './pages/Admin/AdminDashboard.js';
 import HomePage from './pages/HomePage.js';
 import ViewProducts from './pages/ViewProducts.js';
-import ProductsPage from './pages/ProductsPage.js';
-import UserProfile from './pages/UserProfile.js';
-import CartPage from './pages/CartPage.js';
+import ProductsPage from './pages/User/ProductsPage.js';
+import UserProfile from './pages/User/UserProfile.js';
+import CartPage from './pages/User/CartPage.js';
 import Login from "./pages/Login";
-import CheckoutPage from './pages/CheckoutPage.js';
+import CheckoutPage from './pages/User/CheckoutPage.js';
 import OrderConfirmationPage from './pages/OrderConfirmationPage.js';
-import AdminOrders from './pages/AdminOrders.js';
+import AdminOrders from './pages/Admin/AdminOrders.js';
 import PromotionsPage from './pages/PromotionsPage.js';
 import ViewPromoCodes from './pages/ViewPromoCodes.js';
 import PromoCodeForm from './pages/PromoCodeForm.js';
-import AdminRegistration from './pages/AdminRegistration.js';
+import AdminRegistration from './pages/Admin/AdminRegistration.js';
 import SellerRequests from './pages/SellerRequests';
-import ApplySeller from './pages/ApplySeller';
-import AdminProfile from './pages/AdminProfile.js';
-import SellerDashboard from './pages/SellerDashboard.js';
-import SellerProfile from './pages/SellerProfile.js';
-import AdminProducts from './pages/AdminProducts.js';
+import ApplySeller from './pages/User/ApplySeller';
+import AdminProfile from './pages/Admin/AdminProfile.js';
+import SellerDashboard from './pages/Seller/SellerDashboard.js';
+import SellerProfile from './pages/Seller/SellerProfile.js';
+import AdminProducts from './pages/Admin/AdminProducts.js';
 
 const App = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('userRole'));
