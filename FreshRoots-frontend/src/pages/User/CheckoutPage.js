@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "../styles/CheckoutPage.css";
+import "../../styles/CheckoutPage.css";
 
 function CheckoutPage() {
   const navigate = useNavigate();

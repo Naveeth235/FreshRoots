@@ -1,8 +1,8 @@
-import "../styles/ProductsPage.css"
+import "../../styles/ProductsPage.css"
 import { useEffect, useState } from "react"
-import Navbar from "../components/Navbar"
-import ProductCard from "../components/ProductCard"
-import {loadCategories} from "../utils/categoryUtils";
+import Navbar from "../../components/Navbar"
+import ProductCard from "../../components/ProductCard"
+import {loadCategories} from "../../utils/categoryUtils";
 
 function ProductsPage() {
   const [searchQuery, setSearchQuery] = useState("");

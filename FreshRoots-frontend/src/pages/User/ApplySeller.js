@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../styles/ApplySeller.css';
+import '../../styles/ApplySeller.css';
 
 const ApplySeller = () => {
   const [formData, setFormData] = useState({

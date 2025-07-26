@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "../styles/UserProfile.css";
-import Navbar from "../components/Navbar";
+import "../../styles/UserProfile.css";
+import Navbar from "../../components/Navbar";
 
 const UserProfile = () => {
   const [user, setUser] = useState({
