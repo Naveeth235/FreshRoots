@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import '../styles/ViewProducts.css';
-import Navbar from '../components/AdminNavbar';
+import '../../styles/ViewProducts.css';
+import Navbar from '../../components/AdminNavbar';
 
 const AdminProducts = () => {
   const [products, setProducts] = useState([]);
