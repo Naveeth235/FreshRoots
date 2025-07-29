@@ -1,40 +1,43 @@
-export const getOrCreateCartId = async () => {
-  let cartId = localStorage.getItem("cartId")
-  if (!cartId) {
-    const res = await fetch("http://localhost:8080/cart", {
-      method: "POST",
-    })
-    if (!res.ok) {
-      throw new Error("Failed to create a new cart")
-    }
+const API_BASE = "http://localhost:8080/cart";
 
-    const data = await res.json()
-    cartId = data.id
-    localStorage.setItem("cartId", cartId)
-  }
-  return cartId
+export async function getCart() {
+  const token = localStorage.getItem("jwtToken");
+
+  const res = await fetch(`${API_BASE}`, {
+    method: "GET",
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+  });
+
+  if (!res.ok) throw new Error("Failed to fetch cart");
+
+  const cart = await res.json();
+  return cart;
 }
 
 export async function addToCart(productId, quantity = 1) {
-        const cartId = await getOrCreateCartId();
+  const token = localStorage.getItem("jwtToken");
 
-        const res = await fetch(`http://localhost:8080/cart/${cartId}/items`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ productId, quantity }),
-        });
+  const res = await fetch(`${API_BASE}/add`, {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ productId, quantity }),
+  });
 
-        if (!res.ok) {
-            const errorText = await res.text();
-            throw new Error(errorText || "Failed to add to cart");
-        }
+  if (!res.ok) {
+    const errorText = await res.text();
+    throw new Error(errorText || "Failed to add to cart");
+  }
 
-        const cartRes = await fetch(`http://localhost:8080/cart/${cartId}`);
-        const cartData = await cartRes.json();
+  const cart = await getCart();
+  const newCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+  localStorage.setItem("cartCount", newCount);
+  window.dispatchEvent(new Event("cartCountUpdated"));
 
-        const newCount = cartData.items.reduce((sum, item) => sum + item.quantity, 0);
-        localStorage.setItem("cartCount", newCount);
-        window.dispatchEvent(new Event("cartCountUpdated"));
-
-        return "Added to cart!";
+  return "Added to cart!";
 }
