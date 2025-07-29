@@ -34,7 +34,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         if (path.startsWith("/api/v1/auth")
                 || path.startsWith("/products")
-                || path.startsWith("/cart")
                 || path.startsWith("/categories")) {
             filterChain.doFilter(request, response);
             return;

@@ -34,6 +34,8 @@ public class SecurityConfiguration {
                                 "/categories", "/categories/**", "/orders/**", "/promocodes/**", "/admin/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.POST, "/products/add").hasAnyRole("SELLER", "ADMIN")
+                        .requestMatchers("/cart/**").authenticated()
+                        .requestMatchers("/orders/**").authenticated()
                         .requestMatchers("/user/**").authenticated()
                         .requestMatchers("/admin/**").authenticated()
                         .anyRequest()
