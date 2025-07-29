@@ -1,66 +1,71 @@
 package com.nav.FreshRoots.controller;
 
-import com.nav.FreshRoots.service.CartService;
+import com.nav.FreshRoots.dto.OrderRequestDTO;
 import com.nav.FreshRoots.model.Cart;
 import com.nav.FreshRoots.model.Order;
-import com.nav.FreshRoots.dto.OrderRequestDTO;
+import com.nav.FreshRoots.service.CartService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.web.server.ResponseStatusException;
 
 @RestController
 @RequestMapping("/cart")
+@RequiredArgsConstructor
 public class CartController {
 
     private final CartService cartService;
 
-    public CartController(CartService cartService) {
-        this.cartService = cartService;
+    private String getEmailOrThrow(Authentication auth) {
+        if (auth == null || !auth.isAuthenticated() || auth instanceof AnonymousAuthenticationToken) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Authentication required");
+        }
+        return auth.getName();
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Cart> getCart(@PathVariable String id) {
-        return ResponseEntity.ok(cartService.getCart(id));
+    @GetMapping
+    public ResponseEntity<Cart> getCart(Authentication authentication) {
+        String userEmail = getEmailOrThrow(authentication);
+        return ResponseEntity.ok(cartService.getCartByUserEmail(userEmail));
     }
 
-    @PostMapping
-    public ResponseEntity<Cart> createCart() {
-        return ResponseEntity.ok(cartService.createCart());
+    @PostMapping("/add")
+    public ResponseEntity<Cart> addItemToCart(@RequestBody Map<String, Object> payload, Authentication authentication) {
+        String userEmail = getEmailOrThrow(authentication);
+        return ResponseEntity.ok(cartService.addItemToCart(userEmail, payload));
     }
 
-    @PostMapping("/{cartId}/items")
-    public ResponseEntity<Cart> addItemToCart(
-            @PathVariable String cartId,
-            @RequestBody Map<String, Object> payload) {
-        return ResponseEntity.ok(cartService.addItemToCart(cartId, payload));
+    @PutMapping("/update")
+    public ResponseEntity<Cart> updateItemQuantity(@RequestParam String productId,
+                                                   @RequestParam int quantity,
+                                                   Authentication authentication) {
+        String userEmail = getEmailOrThrow(authentication);
+        return ResponseEntity.ok(cartService.updateCartItemQuantity(userEmail, productId, quantity));
     }
 
-    @PutMapping("/{cartId}/items/{productId}")
-    public ResponseEntity<Cart> updateCartItemQuantity(
-            @PathVariable String cartId,
-            @PathVariable String productId,
-            @RequestBody Map<String, Integer> payload) {
-        return ResponseEntity.ok(cartService.updateCartItemQuantity(cartId, productId, payload.get("quantity")));
+    @DeleteMapping("/remove")
+    public ResponseEntity<Cart> removeItem(@RequestParam String productId, Authentication authentication) {
+        String userEmail = getEmailOrThrow(authentication);
+        return ResponseEntity.ok(cartService.removeItemFromCart(userEmail, productId));
     }
 
-    @DeleteMapping("/{cartId}/items/{productId}")
-    public ResponseEntity<Cart> removeItemFromCart(
-            @PathVariable String cartId,
-            @PathVariable String productId) {
-        return ResponseEntity.ok(cartService.removeItemFromCart(cartId, productId));
+    @DeleteMapping("/clear")
+    public ResponseEntity<Cart> clearCart(Authentication authentication) {
+        String userEmail = getEmailOrThrow(authentication);
+        return ResponseEntity.ok(cartService.clearCart(userEmail));
     }
 
-    @DeleteMapping("/{cartId}")
-    public ResponseEntity<Cart> clearCart(@PathVariable String cartId) {
-        return ResponseEntity.ok(cartService.clearCart(cartId));
-    }
-
-    @PostMapping("/{cartId}/checkout")
-    public ResponseEntity<Order> checkout(
-            @PathVariable String cartId,
-            @RequestBody OrderRequestDTO orderRequest) {
-        return new ResponseEntity<>(cartService.checkout(cartId, orderRequest), HttpStatus.CREATED);
+    @PostMapping("/checkout")
+    public ResponseEntity<List<Order>> checkout(@RequestBody OrderRequestDTO orderRequest,
+                                                Authentication authentication) {
+        String userEmail = getEmailOrThrow(authentication);
+        return ResponseEntity.ok(cartService.checkout(userEmail, orderRequest));
     }
 }
