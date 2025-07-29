@@ -30,14 +30,21 @@ function CheckoutPage() {
   useEffect(() => {
     const fetchCart = async () => {
       try {
-        const cartId = localStorage.getItem("cartId");
-        if (!cartId) {
-          navigate("/cart");
+        const token = localStorage.getItem("jwtToken");
+        if (!token) {
+          navigate("/login");
           return;
         }
 
-        const res = await fetch(`http://localhost:8080/cart/${cartId}`);
+        const res = await fetch("http://localhost:8080/cart", {
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json"
+          }
+        });
+
         if (!res.ok) throw new Error("Failed to fetch cart");
+
         const data = await res.json();
         setCart(data);
         setDiscountedTotal(data.totalPrice);
@@ -80,14 +87,19 @@ function CheckoutPage() {
       return;
     }
 
-    const cartId = localStorage.getItem("cartId");
+    const token = localStorage.getItem("jwtToken");
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
     const orderData = {
       fullName: deliveryDetails.fullName,
       address: deliveryDetails.address,
       phone: deliveryDetails.phone,
       email: deliveryDetails.email,
-      deliveryMethod: deliveryMethod,
-      paymentMethod: paymentMethod,
+      deliveryMethod,
+      paymentMethod,
       items: cart.items.map(item => ({
         product: {
           id: item.product.id,
@@ -99,7 +111,7 @@ function CheckoutPage() {
       })),
       totalPrice: discountApplied ? discountedTotal : cart.totalPrice,
       originalPrice: cart.totalPrice,
-      discountApplied: discountApplied,
+      discountApplied,
       discountAmount: discountApplied ? (cart.totalPrice * 0.1) : 0,
       promoCode: discountApplied ? promoCode : null,
       ...(paymentMethod === "card" && {
@@ -111,11 +123,11 @@ function CheckoutPage() {
     };
 
     try {
-      // Process checkout
-      const response = await fetch(`http://localhost:8080/cart/${cartId}/checkout`, {
+      const response = await fetch("http://localhost:8080/cart/checkout", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
         },
         body: JSON.stringify(orderData),
       });
@@ -127,12 +139,7 @@ function CheckoutPage() {
 
       const order = await response.json();
 
-      // Trigger email confirmation
-      await fetch(`http://localhost:8080/cart/${cartId}/confirm`, {
-        method: "POST",
-      });
-
-      // Save order details to localStorage before navigating
+      // Save order details to localStorage
       localStorage.setItem("orderDetails", JSON.stringify({
         ...order,
         deliveryMethod,
@@ -145,8 +152,6 @@ function CheckoutPage() {
       }));
 
       alert("Order placed successfully! Confirmation email sent.");
-
-      // Navigate to confirmation page
       navigate("/orderconfirmation");
     } catch (err) {
       setError("Checkout failed: " + err.message);
@@ -167,43 +172,19 @@ function CheckoutPage() {
           <div className="delivery-info-vertical">
             <div className="form-group">
               <label>Full Name</label>
-              <input
-                type="text"
-                name="fullName"
-                value={deliveryDetails.fullName}
-                onChange={handleInputChange}
-                required
-              />
+              <input type="text" name="fullName" value={deliveryDetails.fullName} onChange={handleInputChange} required />
             </div>
             <div className="form-group">
               <label>Address</label>
-              <input
-                type="text"
-                name="address"
-                value={deliveryDetails.address}
-                onChange={handleInputChange}
-                required
-              />
+              <input type="text" name="address" value={deliveryDetails.address} onChange={handleInputChange} required />
             </div>
             <div className="form-group">
               <label>Phone</label>
-              <input
-                type="tel"
-                name="phone"
-                value={deliveryDetails.phone}
-                onChange={handleInputChange}
-                required
-              />
+              <input type="tel" name="phone" value={deliveryDetails.phone} onChange={handleInputChange} required />
             </div>
             <div className="form-group">
               <label>Email</label>
-              <input
-                type="email"
-                name="email"
-                value={deliveryDetails.email}
-                onChange={handleInputChange}
-                required
-              />
+              <input type="email" name="email" value={deliveryDetails.email} onChange={handleInputChange} required />
             </div>
           </div>
         </section>
@@ -223,8 +204,7 @@ function CheckoutPage() {
               </div>
             ))}
           </div>
-          
-          {/* Promo Code Section */}
+
           <div className="promo-code-section">
             <div className="form-group">
               <label>Promo Code</label>
@@ -247,8 +227,7 @@ function CheckoutPage() {
               </div>
             </div>
           </div>
-          
-          {/* Price Summary */}
+
           <div className="price-summary">
             {discountApplied && (
               <>
@@ -374,18 +353,10 @@ function CheckoutPage() {
         {error && <div className="checkout-error">{error}</div>}
 
         <div className="checkout-actions">
-          <button 
-            type="button" 
-            className="back-button" 
-            onClick={() => navigate("/cart")}
-          >
+          <button type="button" className="back-button" onClick={() => navigate("/cart")}>
             Back to Cart
           </button>
-          <button 
-            type="submit" 
-            className="confirm-order-button"
-            disabled={!cart || cart.items.length === 0}
-          >
+          <button type="submit" className="confirm-order-button" disabled={!cart || cart.items.length === 0}>
             Confirm Order
           </button>
         </div>
