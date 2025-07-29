@@ -16,6 +16,8 @@ public class Cart {
     @Id
     private String id;
 
+    private String userEmail;
+
     private List<CartItem> items = new ArrayList<>();
 
     private double totalPrice;
@@ -66,5 +68,4 @@ public class Cart {
             this.totalPrice += item.getSubtotal();
         }
     }
-
 }
