@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { getOrCreateCartId } from "../../utils/CartUtils.js";
+import { getCart } from "../../utils/CartUtils";
 import { Link, useNavigate } from "react-router-dom";
 import "../../styles/CartPage.css";
-import Navbar from "../../components/Navbar.js";
+import Navbar from "../../components/Navbar";
 
 function CartPage() {
   const [cart, setCart] = useState(null);
@@ -12,13 +12,8 @@ function CartPage() {
 
   const fetchCart = async () => {
     try {
-      const cartId = await getOrCreateCartId()
-      const response = await fetch(`http://localhost:8080/cart/${cartId}`)
-      if (!response.ok) throw new Error("Failed to fetch cart")
-      const data = await response.json()
-      setCart(data)
-      console.log("Cart fetched:", data);
-
+      const cartData = await getCart();
+      setCart(cartData);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -30,17 +25,20 @@ function CartPage() {
     fetchCart();
   }, []);
 
+  const token = localStorage.getItem("jwtToken");
+
   const updateQuantity = async (productId, quantity) => {
     if (quantity < 1) return;
-
     try {
-      const cartId = localStorage.getItem("cartId");
-      const res = await fetch(`http://localhost:8080/cart/${cartId}/items/${productId}`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quantity }),
-      });
-
+      const res = await fetch(
+        `http://localhost:8080/cart/update?productId=${productId}&quantity=${quantity}`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
       if (!res.ok) throw new Error("Failed to update quantity");
       fetchCart();
     } catch (err) {
@@ -50,11 +48,15 @@ function CartPage() {
 
   const removeItem = async (productId) => {
     try {
-      const cartId = localStorage.getItem("cartId");
-      const res = await fetch(`http://localhost:8080/cart/${cartId}/items/${productId}`, {
-        method: "DELETE",
-      });
-
+      const res = await fetch(
+        `http://localhost:8080/cart/remove?productId=${productId}`,
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
       if (!res.ok) throw new Error("Failed to remove item");
       fetchCart();
     } catch (err) {
@@ -64,13 +66,13 @@ function CartPage() {
 
   const clearCart = async () => {
     try {
-      const cartId = localStorage.getItem("cartId");
-      const res = await fetch(`http://localhost:8080/cart/${cartId}`, {
+      const res = await fetch(`http://localhost:8080/cart/clear`, {
         method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
       });
-
       if (!res.ok) throw new Error("Failed to clear cart");
-      localStorage.removeItem("cartId");
       fetchCart();
     } catch (err) {
       setError(err.message);
@@ -87,9 +89,11 @@ function CartPage() {
 
   if (loading) return <p className="cart-message">Loading cart...</p>;
   if (error) return <p className="cart-message error">Error: {error}</p>;
+
   if (!cart || cart.items.length === 0) {
     return (
       <div className="cart-page">
+        <Navbar />
         <h2>Your Cart</h2>
         <p className="cart-message">Your cart is empty.</p>
         <Link to="/ProductPage">
@@ -103,7 +107,7 @@ function CartPage() {
     <div className="cart-page">
       <Navbar />
       <h2>Your Cart</h2>
-      
+
       <Link to="/ProductPage">
         <button className="back-button">Back to Products</button>
       </Link>
@@ -128,7 +132,9 @@ function CartPage() {
                   type="number"
                   value={item.quantity}
                   min="1"
-                  onChange={(e) => updateQuantity(item.product.id, parseInt(e.target.value))}
+                  onChange={(e) =>
+                    updateQuantity(item.product.id, parseInt(e.target.value))
+                  }
                 />
               </td>
               <td>{(item.product.price * item.quantity).toFixed(2)}</td>
@@ -146,7 +152,9 @@ function CartPage() {
       </table>
 
       <div className="cart-summary">
-        <p>Total: <strong>Rs. {cart.totalPrice.toFixed(2)}</strong></p>
+        <p>
+          Total: <strong>Rs. {cart.totalPrice.toFixed(2)}</strong>
+        </p>
         <div className="cart-actions">
           <button className="clear-button" onClick={clearCart}>
             Clear Cart
