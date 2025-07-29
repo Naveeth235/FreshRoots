@@ -10,9 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class CartService {
@@ -22,20 +20,23 @@ public class CartService {
     @Autowired private OrderRepository orderRepository;
     @Autowired private EmailService emailService;
 
-    public Cart getCart(String id) {
-        return cartRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart not found"));
+    // Get or create cart for a specific user
+    public Cart getCartByUserEmail(String userEmail) {
+        return cartRepository.findByUserEmail(userEmail)
+                .orElseGet(() -> {
+                    Cart newCart = new Cart();
+                    newCart.setUserEmail(userEmail);
+                    return cartRepository.save(newCart);
+                });
     }
 
-    public Cart createCart() {
-        return cartRepository.save(new Cart());
-    }
+    // Add item to user’s cart
+    public Cart addItemToCart(String userEmail, Map<String, Object> payload) {
+        Cart cart = getCartByUserEmail(userEmail);
 
-    public Cart addItemToCart(String cartId, Map<String, Object> payload) {
         String productId = payload.get("productId").toString();
         int quantity = Integer.parseInt(payload.get("quantity").toString());
 
-        Cart cart = getCart(cartId);
         Product product = productRepository.findById(productId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Product not found"));
 
@@ -47,71 +48,97 @@ public class CartService {
         return cartRepository.save(cart);
     }
 
-    public Cart updateCartItemQuantity(String cartId, String productId, int quantity) {
-        Cart cart = getCart(cartId);
+    // Update quantity of a product in cart
+    public Cart updateCartItemQuantity(String userEmail, String productId, int quantity) {
+        Cart cart = getCartByUserEmail(userEmail);
         cart.updateItemQuantity(productId, quantity);
         return cartRepository.save(cart);
     }
 
-    public Cart removeItemFromCart(String cartId, String productId) {
-        Cart cart = getCart(cartId);
+    // Remove an item from cart
+    public Cart removeItemFromCart(String userEmail, String productId) {
+        Cart cart = getCartByUserEmail(userEmail);
         cart.removeItem(productId);
         return cartRepository.save(cart);
     }
 
-    public Cart clearCart(String cartId) {
-        Cart cart = getCart(cartId);
+    // Clear entire cart
+    public Cart clearCart(String userEmail) {
+        Cart cart = getCartByUserEmail(userEmail);
         cart.clear();
         return cartRepository.save(cart);
     }
 
-    public Order checkout(String cartId, OrderRequestDTO orderRequest) {
-        Cart cart = getCart(cartId);
+    // Checkout and create separate orders per seller
+    public List<Order> checkout(String userEmail, OrderRequestDTO orderRequest) {
+        Cart cart = getCartByUserEmail(userEmail);
+
         if (cart.getItems().isEmpty()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Cart is empty");
         }
 
-        for (CartItem cartItem : cart.getItems()) {
-            Product product = cartItem.getProduct();
-            if (product.getStock_quantity() < cartItem.getQuantity()) {
-                throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                        "Not enough stock for product: " + product.getName());
+        // Group items by seller
+        Map<String, List<CartItem>> itemsBySeller = new HashMap<>();
+        for (CartItem item : cart.getItems()) {
+            String sellerEmail = item.getProduct().getSellerEmail(); // Assume Product has sellerEmail
+            itemsBySeller.computeIfAbsent(sellerEmail, k -> new ArrayList<>()).add(item);
+        }
+
+        List<Order> createdOrders = new ArrayList<>();
+
+        for (Map.Entry<String, List<CartItem>> entry : itemsBySeller.entrySet()) {
+            String sellerEmail = entry.getKey();
+            List<CartItem> sellerItems = entry.getValue();
+
+            Order order = new Order();
+            order.setSellerEmail(sellerEmail);
+            order.setFullName(orderRequest.getFullName());
+            order.setAddress(orderRequest.getAddress());
+            order.setPhone(orderRequest.getPhone());
+            order.setEmail(orderRequest.getEmail());
+            order.setDeliveryMethod(orderRequest.getDeliveryMethod());
+            order.setPaymentMethod(orderRequest.getPaymentMethod());
+
+            List<OrderItem> orderItems = new ArrayList<>();
+            double total = 0.0;
+
+            for (CartItem cartItem : sellerItems) {
+                Product product = cartItem.getProduct();
+
+                if (product.getStock_quantity() < cartItem.getQuantity()) {
+                    throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                            "Not enough stock for product: " + product.getName());
+                }
+
+                product.setStock_quantity(product.getStock_quantity() - cartItem.getQuantity());
+                productRepository.save(product);
+
+                OrderItem orderItem = new OrderItem();
+                orderItem.setProduct(product);
+                orderItem.setQuantity(cartItem.getQuantity());
+                orderItem.setSubtotal(cartItem.getSubtotal());
+
+                total += orderItem.getSubtotal();
+                orderItems.add(orderItem);
             }
+
+            order.setTotalPrice(total);
+            order.setItems(orderItems);
+            Order savedOrder = orderRepository.save(order);
+            createdOrders.add(savedOrder);
+
+            // Send email to buyer
+            String emailContent = buildOrderConfirmationEmail(savedOrder);
+            emailService.sendOrderConfirmationEmail(orderRequest.getEmail(), emailContent);
         }
 
-        Order order = new Order();
-        order.setFullName(orderRequest.getFullName());
-        order.setAddress(orderRequest.getAddress());
-        order.setPhone(orderRequest.getPhone());
-        order.setEmail(orderRequest.getEmail());
-        order.setDeliveryMethod(orderRequest.getDeliveryMethod());
-        order.setPaymentMethod(orderRequest.getPaymentMethod());
-        order.setTotalPrice(cart.getTotalPrice());
-
-        List<OrderItem> orderItems = new ArrayList<>();
-        for (CartItem cartItem : cart.getItems()) {
-            OrderItem orderItem = new OrderItem();
-            orderItem.setProduct(cartItem.getProduct());
-            orderItem.setQuantity(cartItem.getQuantity());
-            orderItem.setSubtotal(cartItem.getSubtotal());
-            orderItems.add(orderItem);
-
-            Product product = cartItem.getProduct();
-            product.setStock_quantity(product.getStock_quantity() - cartItem.getQuantity());
-            productRepository.save(product);
-        }
-
-        order.setItems(orderItems);
-        Order savedOrder = orderRepository.save(order);
         cart.clear();
         cartRepository.save(cart);
 
-        String emailContent = buildOrderConfirmationEmail(savedOrder);
-        emailService.sendOrderConfirmationEmail(savedOrder.getEmail(), emailContent);
-
-        return savedOrder;
+        return createdOrders;
     }
 
+    // Build order confirmation email
     private String buildOrderConfirmationEmail(Order order) {
         StringBuilder content = new StringBuilder("Order Summary:\n");
         for (OrderItem item : order.getItems()) {
