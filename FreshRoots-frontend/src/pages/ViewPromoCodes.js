@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import '../styles/ViewPromoCodes.css';
 import PromoCodeForm from './PromoCodeForm';
-
+import Navbar from '../components/AdminNavbar'; 
 const ViewPromoCodes = () => {
     const [promoCodes, setPromoCodes] = useState([]);
     const [showForm, setShowForm] = useState(false);
@@ -112,6 +112,7 @@ const ViewPromoCodes = () => {
 
     return (
         <div className="promo-codes-container">
+            <Navbar />
             <h1>Promo Code Management</h1>
             <div className="top-bar">
                 <button className="add-promo-button" onClick={handleAddPromoCode}>

@@ -47,7 +47,7 @@
 }
 
 .form-group textarea {
-    min-height: 100px;
+    min-height: 30px;
     resize: vertical;
 }
 
