@@ -22,7 +22,7 @@ function Navbar() {
             <ul className="nav-links">
               <li><Link to="/sellerdashboard" className="nav-link">Home</Link></li>
               <li><Link to="/Products" className="nav-link">Products</Link></li>
-              <li><Link to="/orders" className="nav-link">Orders</Link></li>
+              <li><Link to="/sellerorders" className="nav-link">Orders</Link></li>
               <li><Link to="/viewpromocodes" className="nav-link">Offers</Link></li>
             </ul>
 

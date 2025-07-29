@@ -21,6 +21,7 @@ import AdminProfile from './pages/Admin/AdminProfile.js';
 import SellerDashboard from './pages/Seller/SellerDashboard.js';
 import SellerProfile from './pages/Seller/SellerProfile.js';
 import AdminProducts from './pages/Admin/AdminProducts.js';
+import SellerOrders from './pages/Seller/SellerOrders.js';
 
 const App = () => {
   const [userRole, setUserRole] = useState(localStorage.getItem('userRole'));
@@ -68,6 +69,7 @@ const App = () => {
           <Route path="/sellerdashboard" element={<SellerDashboard />} />
           <Route path="/sellerprofile" element={<SellerProfile />} />
           <Route path="/adminproducts" element={<AdminProducts />} />
+          <Route path="/sellerorders" element={<SellerOrders />} />
 
           
           {/* Redirects */}

@@ -9,7 +9,7 @@ const AdminDashboard = () => {
       <nav>
         <ul>
           <li><a href="/products">Manage Products</a></li>
-          <li><a href="/orders">Manage Orders</a></li>
+          <li><a href="/sellerorders">Manage Orders</a></li>
           <li><a href="/viewpromocodes">Manage Discounts</a></li>
         </ul>
       </nav>
@@ -18,7 +18,7 @@ const AdminDashboard = () => {
         <h1>Seller Dashboard</h1>
         <div className="admin-actions">
           <ActionCard title="Manage Products" link="/products" />
-          <ActionCard title="Manage Orders" link="/orders" />
+          <ActionCard title="Manage Orders" link="/sellerorders" />
           <ActionCard title="Manage Discounts" link="/viewpromocodes" />
         </div>
       </div>
