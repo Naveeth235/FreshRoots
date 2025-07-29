@@ -31,6 +31,8 @@ public class Order {
 
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    private String sellerEmail;
+
     public Order() {
     }
 
