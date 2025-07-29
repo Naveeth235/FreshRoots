@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import '../../styles/AdminOrders.css';
-
+import Navbar from '../../components/AdminNavbar'; 
 const AdminOrders = () => {
   const [orders, setOrders] = useState([]);
   const [selectedOrder, setSelectedOrder] = useState(null);
@@ -19,23 +19,7 @@ const AdminOrders = () => {
     }
   };
 
-  const updateOrderStatus = async (orderId, newStatus) => {
-    try {
-      await fetch(`http://localhost:8080/orders/${orderId}`, {
-        method: 'PUT',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ status: newStatus }),
-      });
-      fetchOrders();
-    } catch (error) {
-      console.error('Error updating order status:', error);
-    }
-  };
-
   const renderOrderCard = (order) => {
-    const isPending = order.status === 'PENDING';
     return (
       <div key={order.id} className="admin-card">
         <h3>Order #{order.id}</h3>
@@ -48,14 +32,6 @@ const AdminOrders = () => {
           className="admin-button view-button"
         >
           View Order
-        </button>
-        <button
-          onClick={() =>
-            updateOrderStatus(order.id, isPending ? 'PROCESSED' : 'PENDING')
-          }
-          className={`admin-button ${isPending ? 'button-green' : 'button-red'}`}
-        >
-          Mark as {isPending ? 'Processed' : 'Pending'}
         </button>
       </div>
     );
@@ -83,7 +59,7 @@ const AdminOrders = () => {
             <ul>
               {selectedOrder.items?.map((item, idx) => (
                 <li key={idx}>
-                  <strong>{item.product.name}</strong> - Qty: {item.quantity}, Subtotal: ${item.subtotal}
+                  <strong>{item.product.name}</strong> - Qty: {item.quantity}, Subtotal: Rs.{item.subtotal}
                 </li>
               ))}
             </ul>
@@ -98,6 +74,7 @@ const AdminOrders = () => {
 
   return (
     <div className="admin-container">
+      <Navbar />
       <h2>Admin Orders Dashboard</h2>
 
       <div className="admin-section">

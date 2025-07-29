@@ -5,6 +5,24 @@
     background-color: #ffffff; /* white background */
     min-height: 100vh;
   }
+
+    .seller-order-header {
+      background-color: #46e26f;
+      max-width: 400px;
+      padding: 10px;
+      text-align: center;
+      margin: 30px auto 20px auto;
+      border-radius: 15px;
+      box-shadow: 0 2px 4px rgba(0, 128, 0, 0.1);
+  }
+
+
+  .admin-container h2 {
+    font-size: 30px;
+    text-align: center;
+    color: #080808; /* dark green for headings */
+    margin-bottom: 20px;
+  }
   
   /* Section styling */
   .admin-section {
@@ -90,11 +108,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 999;
+    z-index: 1050;
   }
   
   /* Modal content */
   .modal-content {
+     z-index: 1051;
     background-color: #f0fff4; /* light green modal */
     padding: 20px;
     border-radius: 8px;
