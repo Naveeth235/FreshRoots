@@ -12,8 +12,7 @@
 .welcome-message {
   color: rgb(15, 15, 15);
   font-size: 20px;
-  margin-top: -100px;
-  margin-bottom: -8px;
+  margin: 16px 0 8px 0;
   text-align: center;
   width: 100%;
 }
@@ -30,14 +29,14 @@
 .registration-form {
   background-color: white;
   padding: 30px 40px;
-  border-radius: 6px;
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
   width: 100%;
-  max-width: 300px;
+  max-width: 400px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
 }
 
 .registration-title {
@@ -49,7 +48,7 @@
 }
 
 .form-group {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
   width: 100%;
 }
 
@@ -63,9 +62,9 @@
 
 .form-input {
   width: 100%;
-  padding: 8px;
+  padding: 12px;
   border: 1.5px solid #81C784;
-  border-radius: 5px;
+  border-radius: 8px;
   box-sizing: border-box;
   font-size: 14px;
 }
@@ -79,14 +78,14 @@
   background-color: #4CAF50;
   color: white;
   padding: 12px;
-  margin-top: 10px;
+  margin-top: 16px;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   cursor: pointer;
   width: 100%;
   font-size: 16px;
   font-weight: bold;
-  height: 38px;
+  height: 48px;
   transition: background-color 0.3s, transform 0.2s;
 }
 
@@ -151,12 +150,11 @@
 
 
 .fli-logo {
-  width: auto;
-  max-width: 360px;
-  height: auto;
-  margin-top: -50px;
+  width: 120px;
+  height: 120px;
+  margin: 20px 0 16px 0;
   align-self: center;
-  margin-bottom: 10px;
+  object-fit: contain;
 }
 
 @media (max-width: 480px) {
@@ -166,8 +164,7 @@
   }
   
   .welcome-message {
-    font-size: 20px;
-    margin-top: -80px;
+    font-size: 18px;
   }
   
   .welcome-text {
@@ -175,8 +172,7 @@
   }
 
   .fli-logo {
-    max-width: 100%;
-    height: auto;
-    object-fit: contain;
+    width: 100px;
+    height: 100px;
   }
 }

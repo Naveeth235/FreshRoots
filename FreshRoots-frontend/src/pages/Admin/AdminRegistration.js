@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import '../../styles/RegistrationPage.css';
-import Logo from '../../assets/Logo.png';
 
 function AdminRegistration() {
   const [formData, setFormData] = useState({
@@ -63,8 +62,8 @@ function AdminRegistration() {
     
     <div className="registration-container">  
       <div className="registration-form">
-        <img src={Logo} alt="Logo" className="fli-logo" />
-        <h2 className="welcome-message" >Welcome to Fli Super</h2>
+        <img src="/FreshRoots-logo-bg.png" alt="FreshRoots Logo" className="fli-logo" />
+        <h2 className="welcome-message" >Welcome to FreshRoots</h2>
         <h2 className="registration-title">Admin Registration</h2>
         <form onSubmit={handleSubmit} autoComplete="off">
           <div className="form-group">

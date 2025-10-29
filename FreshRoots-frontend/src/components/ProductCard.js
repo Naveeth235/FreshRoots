@@ -1,25 +1,32 @@
 import "../styles/ProductCard.css"
-import {useEffect, useState} from "react"
+import {useState} from "react"
 import {addToCart} from "../utils/CartUtils"
-import {loadCategories} from "../utils/categoryUtils";
 
 function ProductCard({ product }) {
   const [adding, setAdding] = useState(false)
   const [feedback, setFeedback] = useState("")
-  const [categories, setCategories] = useState([]);
 
-  useEffect(() => {
-    loadCategories().then(setCategories);
-  }, []);
+  // Function to get product image based on category
+  const getProductImage = () => {
+    // Category-based images
+    const categoryImages = {
+      "Organic Fruits": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400&h=300&fit=crop",
+      "Fresh Vegetables": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400&h=300&fit=crop",
+      "Leafy Greens": "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?w=400&h=300&fit=crop",
+      "Herbs & Spices": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+      "Home Baked Goods": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=300&fit=crop",
+      "Homemade Snacks": "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&h=300&fit=crop",
+      "Fresh Flowers & Bouquets": "https://images.unsplash.com/photo-1574684891174-df6b02ab38d7?w=400&h=300&fit=crop",
+      "Indoor Plants & Saplings": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=300&fit=crop",
+      "Farm-Fresh Eggs": "https://images.unsplash.com/photo-1518569656558-1f25e69d93d7?w=400&h=300&fit=crop",
+      "Handcrafted Gifts": "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=400&h=300&fit=crop"
+    };
 
-  // New function to find the matching category image
-
-  const getCategoryImage = (categoryName) => {
-    const category = categories.find(cat => cat.name === categoryName);
-    return category ? category.image : "./all-products.jpg";
+    // Use category image if available, otherwise use a generic image
+    return categoryImages[product.category] || "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&h=300&fit=crop";
   };
 
-  const productImageSrc = product.imagePath ? product.imagePath : getCategoryImage(product.category);
+  const productImageSrc = getProductImage();
 
   const handleAddToCart = async () => {
     setAdding(true);
@@ -58,8 +65,13 @@ function ProductCard({ product }) {
         </div>
 
         <div className="product-image">
-          {/* Updated image source to use the mapped category image */}
-          <img src={productImageSrc} alt={product.name} />
+          <img 
+            src={productImageSrc} 
+            alt={product.name}
+            onError={(e) => {
+              e.target.src = "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&h=300&fit=crop";
+            }}
+          />
           <div className="product-actions">
             <button className="action-button wishlist-button" title="Add to Wishlist">❤️</button>
             <button className="action-button view-button" title="Quick View">👁️</button>

@@ -37,17 +37,8 @@ const App = () => {
   return (
       <Router>
         <Routes>
-          {/* Role-based access */}
-          <Route
-              path="/"
-              element={userRole === 'USER' ? <HomePage /> : <Navigate to="/login" />}
-          />
-          {/* <Route
-              path="/admin/Dashboard"
-              element={userRole === 'ADMIN' ? <AdminDashboard /> : <Navigate to="/login" />}
-          /> */}
-
-          <Route path="/" element={<Login />} />
+          {/* Always redirect to login first */}
+          <Route path="/" element={<Navigate to="/login" />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<RegistrationPage />} />
           <Route path="/admin/register" element={<AdminRegistration />} />

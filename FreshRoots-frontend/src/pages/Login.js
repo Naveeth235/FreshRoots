@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import '../styles/Login.css'; 
-import Logo from '../assets/Logo.png';
 import {Link, useNavigate} from "react-router-dom";
 
 
@@ -68,7 +67,7 @@ if (data.role) {
 
     setTimeout(() => {
       if (data.role === 'ADMIN') {
-        navigate('/admin/Dashboard');
+        navigate('/admin/dashboard');
       } else if (data.role === 'USER') {
         navigate('/home');
       } else if (data.role === 'SELLER') {
@@ -91,8 +90,8 @@ if (data.role) {
   return (
     <div className="login-container">
       <form className="login-form" onSubmit={handleSubmit} autoComplete="off">
-      <img src={Logo} alt="Logo" className="logo" />
-      <h2 className="login-title" >Welcome back to Fli Super</h2>
+      <img src="/FreshRoots-logo-bg.png" alt="FreshRoots Logo" className="logo" />
+      <h2 className="login-title" >Welcome back to FreshRoots</h2>
       <h3 className="login-subtitle">Login to your account</h3>
         <input
           type="email"

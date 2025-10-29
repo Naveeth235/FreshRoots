@@ -14,7 +14,7 @@ function Navbar() {
         <div className="container">
           <div className="navbar-content">
             <a href="/home" className="logo">
-              <img src="/FreshRoots-logo.jpg" alt="Logo" className="logo-image" />
+              <img src="/FreshRoots-logo-bg.png" alt="Logo" className="logo-image" />
               <span className="logo-fli">FRESH</span>
               <span className="logo-super">ROOTS</span>
             </a>

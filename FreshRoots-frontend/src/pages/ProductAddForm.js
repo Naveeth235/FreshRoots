@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import '../styles/ProductAddForm.css';
+import { getExampleImageForCategory, allExampleImages } from '../utils/productImageUtils';
 
 function ProductAddForm({ onClose, onAdd }) {
   const [product, setProduct] = useState({
@@ -11,14 +12,32 @@ function ProductAddForm({ onClose, onAdd }) {
   });
 
   const [imageFile, setImageFile] = useState(null);
+  const [imageUrl, setImageUrl] = useState('');
   const [imagePreview, setImagePreview] = useState(null);
+  const [imageInputType, setImageInputType] = useState('file'); // 'file' or 'url'
   const [categories, setCategories] = useState([]);
-
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
-    setImageFile(file);
-    setImagePreview(URL.createObjectURL(file));
+    if (file) {
+      setImageFile(file);
+      setImageUrl(''); // Clear URL if file is selected
+      setImagePreview(URL.createObjectURL(file));
+    }
+  };
+
+  const handleImageUrlChange = (e) => {
+    const url = e.target.value;
+    setImageUrl(url);
+    setImageFile(null); // Clear file if URL is entered
+    setImagePreview(url);
+  };
+
+  const toggleImageInputType = () => {
+    setImageInputType(imageInputType === 'file' ? 'url' : 'file');
+    setImageFile(null);
+    setImageUrl('');
+    setImagePreview(null);
   };
 
   const handleChange = (e) => {
@@ -51,8 +70,11 @@ function ProductAddForm({ onClose, onAdd }) {
   formData.append("stock_quantity", product.stock_quantity);
   formData.append("email", user.email);  
   
+  // Handle both file upload and URL
   if (imageFile) {
     formData.append("image", imageFile);
+  } else if (imageUrl) {
+    formData.append("imageUrl", imageUrl);
   }
 
   try {
@@ -142,16 +164,68 @@ function ProductAddForm({ onClose, onAdd }) {
           />
         </label>
         <br />
-        <label>
-          Product Image:
-          <input
-            type="file"
-            name="image"
-            accept="image/*"
-            onChange={handleImageChange}
-          />
-        </label>
-        {imagePreview && <img className="preview-img" src={imagePreview} alt="Preview" />}
+        <div className="image-input-section">
+          <label>Product Image:</label>
+          <div className="image-input-toggle">
+            <button
+              type="button"
+              className={`toggle-btn ${imageInputType === 'file' ? 'active' : ''}`}
+              onClick={() => setImageInputType('file')}
+            >
+              Upload File
+            </button>
+            <button
+              type="button"
+              className={`toggle-btn ${imageInputType === 'url' ? 'active' : ''}`}
+              onClick={() => setImageInputType('url')}
+            >
+              Image URL
+            </button>
+          </div>
+          
+          {imageInputType === 'file' ? (
+            <input
+              type="file"
+              name="image"
+              accept="image/*"
+              onChange={handleImageChange}
+            />
+          ) : (
+            <div>
+              <input
+                type="url"
+                name="imageUrl"
+                placeholder="Enter image URL (e.g., https://example.com/image.jpg)"
+                value={imageUrl}
+                onChange={handleImageUrlChange}
+              />
+              <div className="example-urls">
+                <small>Quick examples:</small>
+                <div className="url-examples">
+                  {allExampleImages.slice(0, 3).map((url, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      className="example-url-btn"
+                      onClick={() => {
+                        setImageUrl(url);
+                        setImagePreview(url);
+                      }}
+                      title="Click to use this image"
+                    >
+                      <img src={url} alt={`Example ${index + 1}`} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+        {imagePreview && (
+          <div className="image-preview-container">
+            <img className="preview-img" src={imagePreview} alt="Preview" />
+          </div>
+        )}
         <br />
         <button type="submit">Add Product</button>
         <br />

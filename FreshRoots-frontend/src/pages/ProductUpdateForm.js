@@ -9,7 +9,9 @@ function ProductUpdateForm({ productId, onClose, onUpdate }) {
   const [error, setError] = useState(null)
   const [categories, setCategories] = useState([])
   const [imageFile, setImageFile] = useState(null)
+  const [imageUrl, setImageUrl] = useState('')
   const [imagePreview, setImagePreview] = useState(null)
+  const [imageInputType, setImageInputType] = useState('file')
 
   // Fetch the product data when the component mounts
   useEffect(() => {
@@ -55,8 +57,18 @@ function ProductUpdateForm({ productId, onClose, onUpdate }) {
 
   const handleImageChange = (e) => {
     const file = e.target.files[0]
-    setImageFile(file)
-    setImagePreview(URL.createObjectURL(file))
+    if (file) {
+      setImageFile(file)
+      setImageUrl('')
+      setImagePreview(URL.createObjectURL(file))
+    }
+  }
+
+  const handleImageUrlChange = (e) => {
+    const url = e.target.value
+    setImageUrl(url)
+    setImageFile(null)
+    setImagePreview(url)
   }
 
   const handleSubmit = async (e) => {
@@ -71,6 +83,8 @@ function ProductUpdateForm({ productId, onClose, onUpdate }) {
 
       if (imageFile) {
         formData.append("image", imageFile)
+      } else if (imageUrl) {
+        formData.append("imageUrl", imageUrl)
       }
 
       const response = await fetch(`http://localhost:8080/products/${productId}`, {

@@ -52,7 +52,91 @@
 }
 
 .preview-img {
-    width: 20%;
+    width: 100%;
+    max-width: 200px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+}
+
+.image-input-section {
+    margin-bottom: 15px;
+}
+
+.image-input-toggle {
     display: flex;
-    justify-content: center;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 14px;
+}
+
+.toggle-btn:hover {
+    background-color: #e9ecef;
+}
+
+.toggle-btn.active {
+    background-color: #007bff;
+    color: white;
+}
+
+.image-preview-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.product-form input[type="url"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.example-urls {
+    margin-top: 10px;
+}
+
+.example-urls small {
+    color: #666;
+    font-size: 12px;
+}
+
+.url-examples {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.example-url-btn {
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    padding: 2px;
+    background: none;
+    cursor: pointer;
+    transition: border-color 0.2s;
+    width: 60px;
+    height: 45px;
+}
+
+.example-url-btn:hover {
+    border-color: #007bff;
+}
+
+.example-url-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
 }
